@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>はあって言うゲーム</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="はあって言うゲーム">
+    <video id="camera" muted playsinline aria-hidden="true"></video>
+    <canvas id="screen" width="1000" height="640" aria-hidden="true"></canvas>
+    <button id="action" type="button">スタート</button>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>

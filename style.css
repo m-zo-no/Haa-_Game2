@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  background: #ffe4ef;
+  font-family: "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #ffe4ef;
+  container-type: size;
+  isolation: isolate;
+}
+
+#camera {
+  position: absolute;
+  left: 43.5%;
+  top: 12.8125%;
+  width: 54.5%;
+  height: 84.0625%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#stage.has-camera #camera {
+  opacity: 1;
+}
+
+#screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#action {
+  position: absolute;
+  left: 32.5%;
+  top: 75.3125%;
+  width: 35%;
+  height: 10.9375%;
+  border: 0;
+  border-radius: min(2.4cqw, 3.75cqh);
+  background: #f8a6c6;
+  box-shadow: 0 min(.5cqw, .78125cqh) 0 #db85ab;
+  color: #65304c;
+  font: inherit;
+  font-size: min(3cqw, 4.6875cqh);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#action[hidden] {
+  display: none;
+}
+
+#action:focus-visible {
+  outline: 3px solid #bf417b;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  #action:hover {
+    background: white;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
